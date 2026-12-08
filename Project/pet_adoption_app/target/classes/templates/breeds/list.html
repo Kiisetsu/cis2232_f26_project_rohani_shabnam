@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Breed Info</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+
+<h1>Dog Breed Info</h1>
+<form th:action="@{/breeds}" method="get">
+    <input type="text" name="q" th:value="${q}" placeholder="Search breed">
+    <button type="submit">Search</button>
+</form>
+
+<p th:if="${error}" th:text="${error}" style="color:#D32F2F"></p>
+
+<table th:if="${breeds != null and !breeds.isEmpty()}">
+    <tr><th>Photo</th><th>Name</th><th>Group</th><th>Weight (kg)</th>
+        <th>Height (cm)</th><th>Life span</th><th>Temperament</th></tr>
+    <tr th:each="b : ${breeds}">
+        <td><img th:if="${b.image != null}" th:src="${b.image.url}" width="100" alt="breed photo"></td>
+        <td th:text="${b.name}"></td>
+        <td th:text="${b.breed_group}"></td>
+        <td th:text="${b.weight != null} ? ${b.weight.metric} : ''"></td>
+        <td th:text="${b.height != null} ? ${b.height.metric} : ''"></td>
+        <td th:text="${b.life_span}"></td>
+        <td th:text="${b.temperament}"></td>
+    </tr>
+</table>
+</body>
+</html>
