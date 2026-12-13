@@ -2,7 +2,7 @@
   "info": {
     "name": "Pet Adoption API",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
-    "description": "Run requests 1-10 in order (Collection Runner) to demo JWT success and failure."
+    "description": "Run requests 1-11 in order (Collection Runner) to demo JWT success and failure."
   },
   "item": [
     {
@@ -83,7 +83,38 @@
       ]
     },
     {
-      "name": "3 Get all animals",
+      "name": "3 Get all animals WITH token -> 200",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/animals"
+        },
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{token}}",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status is 200', function () { pm.response.to.have.status(200); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "3b Get all animals WITHOUT token -> 401",
       "request": {
         "method": "GET",
         "header": [],
@@ -100,7 +131,7 @@
           "script": {
             "type": "text/javascript",
             "exec": [
-              "pm.test('Status is 200', function () { pm.response.to.have.status(200); });"
+              "pm.test('Status is 401', function () { pm.response.to.have.status(401); });"
             ]
           }
         }

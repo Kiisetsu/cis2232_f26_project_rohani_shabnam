@@ -21,9 +21,9 @@ import java.nio.charset.StandardCharsets;
 /**
  * Security settings.
  * <p>
- * Adding or deleting animals through the REST API ({@code POST /api/animals} and
+ * Getting all animals ({@code GET /api/animals}) and adding or deleting animals ({@code POST /api/animals} and
  * {@code DELETE /api/animals/**}) needs a valid JWT in an {@code Authorization: Bearer}
- * header. Everything else (web pages, GET requests, Swagger, GraphQL) stays open.
+ * header. Everything else (web pages, get one, Swagger, GraphQL) stays open.
  * A missing or invalid token gets a 401 response.
  * <p>
  * Tokens are signed with a shared secret (HS256) taken from {@code app.jwt.secret}.
@@ -44,6 +44,7 @@ public class SecurityConfig {
     public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
         http
                 .authorizeHttpRequests(auth -> auth
+                        .requestMatchers(HttpMethod.GET, "/api/animals").authenticated()
                         .requestMatchers(HttpMethod.POST, "/api/animals").authenticated()
                         .requestMatchers(HttpMethod.DELETE, "/api/animals/**").authenticated()
                         .anyRequest().permitAll())

@@ -15,7 +15,7 @@ import java.util.Scanner;
 
 /**
  * Console client for testing the animal REST services. Start the Spring Boot app first,
- * then run this class's {@code main}. Adding and deleting need a token, so choose
+ * then run this class's {@code main}. Getting all, adding and deleting need a token, so choose
  * "Get a token" before those options.
  *
  * @author Shabnam Rohani
@@ -45,7 +45,7 @@ public class AnimalApiClient {
         String choice = "";
         while (!"0".equals(choice)) {
             System.out.println();
-            System.out.println("1) Get all animals");
+            System.out.println("1) Get all animals (needs token)");
             System.out.println("2) Get one animal");
             System.out.println("3) Add an animal (needs token)");
             System.out.println("4) Delete an animal (needs token)");

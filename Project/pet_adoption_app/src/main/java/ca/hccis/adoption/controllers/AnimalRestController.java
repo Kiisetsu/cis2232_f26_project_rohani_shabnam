@@ -36,7 +36,7 @@ import java.util.Map;
  */
 @RestController
 @RequestMapping("/api/animals")
-@Tag(name = "Animals", description = "Get, add and delete animals. Add and delete need a JWT.")
+@Tag(name = "Animals", description = "Get, add and delete animals. Get all, add and delete need a JWT.")
 public class AnimalRestController {
 
     private final AnimalRepository repository;
@@ -56,7 +56,8 @@ public class AnimalRestController {
      * @return every animal, with status 200
      */
     @GetMapping
-    @Operation(summary = "Get all animals")
+    @Operation(summary = "Get all animals", description = "Needs a JWT. Returns 200, or 401 without a valid token.",
+            security = @SecurityRequirement(name = "bearerAuth"))
     public List<Animal> getAll() {
         return repository.findAll();
     }
