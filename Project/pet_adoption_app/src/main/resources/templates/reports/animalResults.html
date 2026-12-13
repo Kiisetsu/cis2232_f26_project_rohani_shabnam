@@ -2,22 +2,15 @@
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <link rel="stylesheet" th:href="@{/css/styles.css}">
     <title>Animal Report Results</title>
-    <style>
-        html { --main-color: #D9C2F0; }
-        body { font-family: sans-serif; margin: 0; }
-        header { background: var(--main-color); padding: 1rem 2rem; }
-        main { padding: 2rem; }
-        table { border-collapse: collapse; }
-        th, td { border: 1px solid #999; padding: 0.4rem 0.8rem; }
-        th { background: var(--main-color); }
-    </style>
 </head>
 <body>
 <div th:replace="~{fragments/navbar :: navbar}"></div>
 <main>
-    <p th:if="${error}" th:text="${error}" style="color:red"></p>
+    <h1>Animal Report Results</h1>
+    <p class="err" th:if="${error}" th:text="${error}"></p>
 
     <div th:unless="${error}">
         <p>Species: <b th:text="${species}"></b>,
@@ -35,11 +28,12 @@
                 <td th:text="${r.age}"></td>
             </tr>
         </table>
-        <p th:if="${rows.isEmpty()}">
-        <div style="max-width: 700px" th:if="${!rows.isEmpty()}">
-        <canvas id="ageChart"></canvas>
+
+        <div class="chart-box" th:if="${!rows.isEmpty()}">
+            <canvas id="ageChart"></canvas>
         </div>
-        No animals matched.</p>
+
+        <p th:if="${rows.isEmpty()}">No animals matched.</p>
 
         <p>Saved to: <span th:text="${fileName}"></span></p>
     </div>

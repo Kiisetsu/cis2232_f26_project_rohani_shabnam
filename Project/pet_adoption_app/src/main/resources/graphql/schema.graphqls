@@ -1,0 +1,30 @@
+type Query {
+    animals: [Animal!]!
+    animalById(id: Int!): Animal
+    animalsByName(name: String!): [Animal!]!
+}
+
+type Mutation {
+    addAnimal(input: AnimalInput!): Animal!
+    deleteAnimal(id: Int!): Boolean!
+}
+
+type Animal {
+    id: Int!
+    name: String
+    sex: String
+    species: String
+    colour: String
+    coat: String
+    age: Float
+    adoptionFee: Float
+}
+
+input AnimalInput {
+    name: String!
+    sex: String!
+    species: String!
+    colour: String!
+    coat: String!
+    age: Float!
+}

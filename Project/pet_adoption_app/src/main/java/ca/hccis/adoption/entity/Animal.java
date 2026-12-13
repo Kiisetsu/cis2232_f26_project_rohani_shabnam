@@ -1,5 +1,6 @@
 package ca.hccis.adoption.entity;
 
+import ca.hccis.adoption.bo.AnimalBO;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
@@ -11,6 +12,14 @@ import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
 
+/**
+ * An animal that is available for adoption.
+ * <p>
+ * The adoption fee is not stored. It is calculated from the species, coat and age
+ * by {@link AnimalBO#calculate(Animal)}.
+ *
+ * @author Shabnam Rohani
+ */
 @Entity
 @Table(name = "Animal")
 public class Animal {
@@ -43,13 +52,25 @@ public class Animal {
     @DecimalMax(value = "20.0", message = "Age cannot be more than 20")
     private double age;
 
-    // Required by JPA and by Spring when binding the form
+    /**
+     * Creates an empty animal. Required by JPA and by Spring when binding the form.
+     */
     public Animal() {
     }
 
+    /**
+     * Creates an animal with all of its values.
+     *
+     * @param id      the unique id (0 for an animal that has not been saved yet)
+     * @param name    the animal's name
+     * @param sex     the animal's sex (Male, Female, M or F)
+     * @param species the animal's species (Cat or Dog)
+     * @param colour  the primary colour or pattern of the coat
+     * @param coat    the length of the fur (Short, Medium, Long or Bald)
+     * @param age     the age in years, decimals allowed
+     */
     public Animal(int id, String name, String sex, String species,
                   String colour, String coat, double age) {
-
         this.id = id;
         this.name = name;
         this.sex = sex;
@@ -59,78 +80,148 @@ public class Animal {
         this.age = age;
     }
 
-    public int getId() { return id; }
-    public void setId(int id) { this.id = id; }
-
-    public String getName() { return name; }
-    public void setName(String name) { this.name = name; }
-
-    public String getSex() { return sex; }
-    public void setSex(String sex) { this.sex = sex; }
-
-    public String getSpecies() { return species; }
-    public void setSpecies(String species) { this.species = species; }
-
-    public String getColour() { return colour; }
-    public void setColour(String colour) { this.colour = colour; }
-
-    public String getCoat() { return coat; }
-    public void setCoat(String coat) { this.coat = coat; }
-
-    public double getAge() { return age; }
-    public void setAge(double age) { this.age = age; }
-
-    //Calculations for adoption fees.
-    public double calculate() {
-        double speciesCost;
-        double ageRate;
-
-        if ("cat".equalsIgnoreCase(species)) {
-            speciesCost = 200;
-            if (age >= 0 && age < 1) {
-                ageRate = 1.5;
-            } else if (age >= 1 && age < 8) {
-                ageRate = 1;
-            } else if (age >= 8 && age < 15) {
-                ageRate = 0.5;
-            } else if (age >= 15 && age <= 20) {
-                ageRate = 0.25;
-            } else {
-                throw new IllegalArgumentException("Cat age must be between 0 and 20.");
-            }
-        } else if ("dog".equalsIgnoreCase(species)) {
-            speciesCost = 500;
-            if (age >= 0 && age < 1) {
-                ageRate = 1.5;
-            } else if (age >= 1 && age < 7) {
-                ageRate = 1;
-            } else if (age >= 7 && age < 12) {
-                ageRate = 0.5;
-            } else if (age >= 12 && age <= 15) {
-                ageRate = 0.25;
-            } else {
-                throw new IllegalArgumentException("Dog age must be between 0 and 15.");
-            }
-        } else {
-            throw new IllegalArgumentException("Species must be cat or dog.");
-        }
-
-        double coatCost;
-        if ("short".equalsIgnoreCase(coat)) {
-            coatCost = 50;
-        } else if ("medium".equalsIgnoreCase(coat)) {
-            coatCost = 100;
-        } else if ("long".equalsIgnoreCase(coat)) {
-            coatCost = 150;
-        } else if ("bald".equalsIgnoreCase(coat)) {
-            coatCost = 200;
-        } else {
-            throw new IllegalArgumentException("Coat must be short, medium, long or bald.");
-        }
-
-        return (speciesCost + coatCost) * ageRate;
+    /**
+     * Gets the id.
+     *
+     * @return the unique id of the animal
+     */
+    public int getId() {
+        return id;
     }
 
+    /**
+     * Sets the id.
+     *
+     * @param id the unique id of the animal
+     */
+    public void setId(int id) {
+        this.id = id;
+    }
+
+    /**
+     * Gets the name.
+     *
+     * @return the animal's name
+     */
+    public String getName() {
+        return name;
+    }
+
+    /**
+     * Sets the name.
+     *
+     * @param name the animal's name
+     */
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    /**
+     * Gets the sex.
+     *
+     * @return the animal's sex
+     */
+    public String getSex() {
+        return sex;
+    }
+
+    /**
+     * Sets the sex.
+     *
+     * @param sex the animal's sex
+     */
+    public void setSex(String sex) {
+        this.sex = sex;
+    }
+
+    /**
+     * Gets the species.
+     *
+     * @return the animal's species
+     */
+    public String getSpecies() {
+        return species;
+    }
+
+    /**
+     * Sets the species.
+     *
+     * @param species the animal's species
+     */
+    public void setSpecies(String species) {
+        this.species = species;
+    }
+
+    /**
+     * Gets the colour.
+     *
+     * @return the primary colour or pattern of the coat
+     */
+    public String getColour() {
+        return colour;
+    }
+
+    /**
+     * Sets the colour.
+     *
+     * @param colour the primary colour or pattern of the coat
+     */
+    public void setColour(String colour) {
+        this.colour = colour;
+    }
+
+    /**
+     * Gets the coat.
+     *
+     * @return the length of the animal's fur
+     */
+    public String getCoat() {
+        return coat;
+    }
+
+    /**
+     * Sets the coat.
+     *
+     * @param coat the length of the animal's fur
+     */
+    public void setCoat(String coat) {
+        this.coat = coat;
+    }
+
+    /**
+     * Gets the age.
+     *
+     * @return the age in years
+     */
+    public double getAge() {
+        return age;
+    }
+
+    /**
+     * Sets the age.
+     *
+     * @param age the age in years
+     */
+    public void setAge(double age) {
+        this.age = age;
+    }
+
+    /**
+     * Calculates the adoption fee for this animal.
+     *
+     * @return the adoption fee
+     * @throws IllegalArgumentException if the sex, species, coat or age is not valid
+     * @see AnimalBO#calculate(Animal)
+     */
+    public double calculate() {
+        return new AnimalBO().calculate(this);
+    }
+
+    /**
+     * Gets a one-line description of the animal.
+     *
+     * @return the animal's values as text
+     */
     @Override
     public String toString() {
         return "ID: " + id

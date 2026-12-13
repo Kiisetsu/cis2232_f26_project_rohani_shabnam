@@ -2,23 +2,9 @@
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
-    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
     <title>Animals</title>
-    <style>
-        html { --main-color: #D9C2F0; }
-        body { font-family: sans-serif; margin: 0; background: #D9C2F0; }
-        header { background: var(--main-color); padding: 1rem 2rem; }
-        .navbar { background: #6b3fa0; padding: 0.8rem 2rem; display: flex; gap: 1.5rem; align-items: center; }
-        .navbar .brand { font-weight: bold; font-size: 1.2rem; text-decoration: none; color: #fff; }
-        .navbar .nav-link { text-decoration: none; color: #f0e6fa; }
-        .navbar .nav-link:hover { text-decoration: underline; color: #fff; }
-        main { padding: 2rem; }
-        table { border-collapse: collapse; }
-        th, td { border: 1px solid #999; padding: 0.4rem 0.8rem; }
-        th { background: var(--main-color); }
-        .msg { color: #1a6b2a; } .err { color: red; }
-        form.inline { display: inline; }
-    </style>
 </head>
 <body>
 <div th:replace="~{fragments/navbar :: navbar}"></div>
@@ -28,6 +14,12 @@
     <p class="err" th:if="${error}" th:text="${error}"></p>
 
     <p><a th:href="@{/animals/add}">Add animal</a></p>
+
+    <form class="search-bar" th:action="@{/animals}" method="get">
+        <input type="text" name="search" th:value="${search}" placeholder="Search by name" aria-label="Search by name">
+        <button type="submit">Search</button>
+        <a th:href="@{/animals}">Clear</a>
+    </form>
 
     <table th:if="${!animals.isEmpty()}">
         <tr>
@@ -52,11 +44,13 @@
             </td>
         </tr>
         <tr>
-            <td colspan="7"><b>Total of all adoption fees</b></td>
+            <td colspan="7"><b>Total adoption fees</b></td>
             <td colspan="2"><b th:text="'$' + ${#numbers.formatDecimal(totalFees, 1, 'COMMA', 2, 'POINT')}"></b></td>
         </tr>
     </table>
-    <p th:if="${animals.isEmpty()}">There are no animals yet.</p>
+
+    <p th:if="${animals.isEmpty()}"
+       th:text="${search.isEmpty()} ? 'There are no animals yet.' : 'No animals match your search.'"></p>
 </main>
 </body>
 </html>

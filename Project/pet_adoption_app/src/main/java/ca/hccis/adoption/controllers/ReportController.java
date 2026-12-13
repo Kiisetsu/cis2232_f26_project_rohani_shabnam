@@ -18,25 +18,56 @@ import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * The "animals by species and age" report.
+ * <p>
+ * The user chooses a species and an age range. The matching animals are shown in a table
+ * and a chart, and are also saved to a text file in {@code c:\cis2232\}.
+ *
+ * @author Shabnam Rohani
+ */
 @Controller
 public class ReportController {
 
     private final AnimalDAO dao;
 
+    /**
+     * Creates the controller.
+     *
+     * @param dao the DAO used to run the report query
+     */
     public ReportController(AnimalDAO dao) {
         this.dao = dao;
     }
 
+    /**
+     * Shows the form where the report criteria are entered.
+     *
+     * @return the name of the input view
+     */
     @GetMapping("/reports/animals")
     public String input() {
         return "reports/animalInput";
     }
 
+    /**
+     * Runs the report, saves it to a file and shows the results.
+     *
+     * @param species the species to report on
+     * @param minAge  the youngest age to include
+     * @param maxAge  the oldest age to include
+     * @param model   the model passed to the view
+     * @return the name of the results view
+     */
     @PostMapping("/reports/animals")
     public String run(@RequestParam String species,
                       @RequestParam double minAge,
                       @RequestParam double maxAge,
                       Model model) {
+        if (minAge > maxAge) {
+            model.addAttribute("error", "The minimum age cannot be greater than the maximum age.");
+            return "reports/animalResults";
+        }
         try {
             List<AnimalRow> rows = dao.findBySpeciesAndAge(species, minAge, maxAge);
             String fileName = writeReportFile(species, minAge, maxAge, rows);
@@ -54,6 +85,16 @@ public class ReportController {
         return "reports/animalResults";
     }
 
+    /**
+     * Saves the report to a text file named AnimalsBySpeciesAndAge plus the date and time.
+     *
+     * @param species the species the report is for
+     * @param minAge  the youngest age included
+     * @param maxAge  the oldest age included
+     * @param rows    the animals to write
+     * @return the full name of the file that was written
+     * @throws IOException if the folder or the file cannot be written
+     */
     private String writeReportFile(String species, double minAge, double maxAge,
                                    List<AnimalRow> rows) throws IOException {
         Path folder = Paths.get("c:\\cis2232\\");
@@ -68,9 +109,9 @@ public class ReportController {
         lines.add("");
         lines.add(String.format("%-5s %-15s %-8s %-8s %-12s %-8s %s",
                 "ID", "Name", "Sex", "Species", "Colour", "Coat", "Age"));
-        for (AnimalRow r : rows) {
+        for (AnimalRow row : rows) {
             lines.add(String.format("%-5d %-15s %-8s %-8s %-12s %-8s %.1f",
-                    r.id(), r.name(), r.sex(), r.species(), r.colour(), r.coat(), r.age()));
+                    row.id(), row.name(), row.sex(), row.species(), row.colour(), row.coat(), row.age()));
         }
         lines.add("");
         lines.add("Total animals: " + rows.size());

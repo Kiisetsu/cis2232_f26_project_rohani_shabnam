@@ -2,20 +2,9 @@
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
-    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
     <title th:text="${formTitle}">Animal</title>
-    <style>
-        html { --main-color: #D9C2F0; }
-        body { font-family: sans-serif; margin: 0; background: #D9C2F0; }
-        header { background: var(--main-color); padding: 1rem 2rem; }
-        .navbar { background: #6b3fa0; padding: 0.8rem 2rem; display: flex; gap: 1.5rem; align-items: center; }
-        .navbar .brand { font-weight: bold; font-size: 1.2rem; text-decoration: none; color: #fff; }
-        .navbar .nav-link { text-decoration: none; color: #f0e6fa; }
-        .navbar .nav-link:hover { text-decoration: underline; color: #fff; }
-        main { padding: 2rem; }
-        label { display: block; margin-top: 1rem; }
-        .err { color: red; font-size: 0.9rem; }
-    </style>
 </head>
 <body>
 <div th:replace="~{fragments/navbar :: navbar}"></div>
@@ -60,7 +49,7 @@
         </label>
 
         <label>Age (years)
-            <input type="text" th:field="*{age}">
+            <input type="number" step="any" min="0" th:field="*{age}">
             <span class="err" th:if="${#fields.hasErrors('age')}" th:errors="*{age}"></span>
         </label>
 

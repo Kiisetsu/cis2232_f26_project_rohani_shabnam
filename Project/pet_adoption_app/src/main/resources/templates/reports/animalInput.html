@@ -2,19 +2,14 @@
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <link rel="stylesheet" th:href="@{/css/styles.css}">
     <title>Animal Report</title>
-    <style>
-        html { --main-color: #D9C2F0; }
-        body { font-family: sans-serif; margin: 0; }
-        header { background: var(--main-color); padding: 1rem 2rem; }
-        main { padding: 2rem; }
-        label { display: block; margin-top: 1rem; }
-    </style>
 </head>
 <body>
 <div th:replace="~{fragments/navbar :: navbar}"></div>
 <main>
+    <h1>Animals by Species and Age</h1>
     <form method="post" th:action="@{/reports/animals}">
         <label>Species
             <select name="species">
@@ -23,12 +18,12 @@
             </select>
         </label>
         <label>Minimum age (years)
-            <input type="number" name="minAge" step="0.1" min="0" value="0" required>
+            <input type="number" name="minAge" step="any" min="0" value="0" required>
         </label>
         <label>Maximum age (years)
-            <input type="number" name="maxAge" step="0.1" min="0" value="20" required>
+            <input type="number" name="maxAge" step="any" min="0" value="20" required>
         </label>
-        <button type="submit" style="margin-top:1rem">Run report</button>
+        <button type="submit">Run report</button>
     </form>
 </main>
 </body>

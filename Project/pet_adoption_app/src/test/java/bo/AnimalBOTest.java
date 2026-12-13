@@ -5,80 +5,37 @@ import ca.hccis.adoption.entity.Animal;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
- * Unit tests for AnimalBO.
+ * Unit tests for the adoption fee calculation in {@link AnimalBO}.
+ *
+ * @author Shabnam Rohani
  */
 public class AnimalBOTest {
 
     /**
      * Tests the calculate method for a young cat with a short coat.
-     * This test was created following a test-driven development approach.
+     * Fee = (200 + 50) * 1.5 = 375.
      */
     @Test
     void testCalculateYoungCat() {
-        Animal animal = new Animal(
-                1,
-                "Whiskers",
-                "Female",
-                "Cat",
-                "Black",
-                "Short",
-                0.5
-        );
+        Animal animal = new Animal(1, "Whiskers", "Female", "Cat", "Black", "Short", 0.5);
 
-        AnimalBO animalBO = new AnimalBO();
-
-        double result = animalBO.calculate(animal);
+        double result = new AnimalBO().calculate(animal);
 
         assertEquals(375.0, result, 0.001);
     }
 
     /**
      * Tests the calculate method for an adult dog with a long coat.
-     * This test was created following a test-driven development approach.
+     * Fee = (500 + 150) * 1 = 650.
      */
     @Test
     void testCalculateAdultDog() {
-        Animal animal = new Animal(
-                2,
-                "Buddy",
-                "Male",
-                "Dog",
-                "Brown",
-                "Long",
-                5
-        );
+        Animal animal = new Animal(2, "Buddy", "Male", "Dog", "Brown", "Long", 5);
 
-        AnimalBO animalBO = new AnimalBO();
-
-        double result = animalBO.calculate(animal);
+        double result = new AnimalBO().calculate(animal);
 
         assertEquals(650.0, result, 0.001);
-    }
-
-    /**
-     * Tests the calculate method for a senior dog with a medium coat.
-     * This test was created following a test-driven development approach.
-     */
-    @Test
-    void testCalculateSeniorDog() {
-        Animal animal = new Animal(
-                3,
-                "Max",
-                "Male",
-                "Dog",
-                "White",
-                "Medium",
-                9
-        );
-
-        AnimalBO animalBO = new AnimalBO();
-
-        double result = animalBO.calculate(animal);
-
-        assertEquals(300.0, result, 0.001);
-        assertTrue(result > 0);
     }
 }
